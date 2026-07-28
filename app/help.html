@@ -105,7 +105,7 @@ appropriate to this example, and at this point do not try to use
 
 <P>
 
-The checkbox <span style="font-family: helvetica">+Program Info</span> selects
+The checkbox <span style="font-family: helvetica">Program Info</span> selects
 the option <span style="font-family: helvetica">+version</span> that reports
 information about the program and the run, including the program version and
 copyright information, the integer size used (always 64 bits) and the run time
@@ -163,18 +163,18 @@ The <span style="font-family: helvetica">Calculation Link</span> button allows
 the user to create a link to a version of the web page where the checkboxes and
 input boxes are already filled in as they were when this button was used.
 Pressing the button opens that web page, from which the link can be copied.
-Alternatively, right clicking offers useful actions including Copy Link. This is
-a permanent link, it can be used after the original filled in page has gone.
-Given such a link, all the user needs to do is press the
-<span style="font-family: helvetica">Calculate</span> button to get the same
-results. The linked page can also be edited if a similar but different run is
-required.
+Alternatively, right clicking, or your system's equivalent, usually offers
+useful actions such as Copy Link. This is a permanent link, it can be used after
+the original filled in page has gone. Given such a link, all the user needs to
+do is press the <span style="font-family: helvetica">Calculate</span> button to
+get the same results. The linked page can also be edited if a similar but
+different run is required.
 
 <P>
 
 The <span style="font-family: helvetica">Help</span> button opens this help
-information in a new tab in your browser, or as otherwise selected by right
-clicking on this button.
+information, usually in a new tab in your browser, or as otherwise selected by,
+for example, right clicking on this button.
 
 <H2 id="next">Next Steps</CENTER></H2>
 
@@ -206,9 +206,14 @@ line:
 <P>
 
 where <span style="font-family: courier">monaco</span> is a placeholder for what
-you actually need to type, which depends on your system. To use examples in the
-tutorial and other documentation, put their options into the
-<span style="font-family: helvetica">Options</span> input box - or use
+you actually need to type, which depends on your system. You also might need to
+put some parameters, in particular the expression, in some form of quotes on
+some systems, but you must not do that here.
+
+<P>
+
+To use examples in the tutorial and other documentation, put their options into
+the <span style="font-family: helvetica">Options</span> input box - or use
 checkboxes where available - and put their main expression into the
 <span style="font-family: helvetica">Expression</span> input box. If using
 approximate mode, see section <a href="#approximate">Approximate Mode</a> below,
@@ -227,7 +232,7 @@ main expression is usually just referred to as the expression.
 
 The expression is constructed from <i>terms</i>, which are anything that can be
 evaluated. Each term has a <i>type</i>: integer, list (of integers), real
-number, or string, but only the first two types are used here. Terms can be
+number, or string, but only the first two types are described here. Terms can be
 combined using <i>operators</i> and <i>functions</i>. Terms can be sequenced
 separated by semicolons; the value of such a sequence is the value of its last
 term. An expression has a type of its outermost last term, for the main
@@ -240,10 +245,10 @@ example, the expression <span style="font-family: courier">3d6>=2d10</span>
 contains the terms <span style="font-family: courier">3d6</span> (the sum of
 three six-sided dice) and <span style="font-family: courier">2d10</span> (the
 sum of two ten-sided dice) combined using the operator
-<span style="font-family: courier">>=</span>. The logical result of the
-comparison is of type integer, and logical values are handled as in the C
-programming language - zero is false, anything else is true, but a true result
-is always one.
+<span style="font-family: courier">>=</span> (greater than or equal to). The
+logical result of the comparison is of type integer, and logical values are
+handled as in the C programming language - zero is false, anything else is true,
+but a true result is always one.
 
 <P>
 
@@ -262,7 +267,8 @@ doubled) and some additions (including
 <P>
 
 The question to be answered here is how often 3d6 is greater than or equal to
-2d10. We also replace <span style="font-family: helvetica">-histogram</span> by
+2d10. We use the new expression and replace
+<span style="font-family: helvetica">-histogram</span> by
 <span style="font-family: helvetica">-probability</span> and
 <span style="font-family: helvetica">-statistics</span>, and the exact output
 is:
@@ -273,6 +279,10 @@ is:
 <span style="font-family: courier">Number&nbspof&nbspfalse&nbspresults&nbsp&nbsp&nbsp&nbsp=&nbsp10800</span><br>
 <span style="font-family: courier">Number&nbspof&nbsptrue&nbspresults&nbsp&nbsp&nbsp&nbsp&nbsp=&nbsp10800</span><br>
 <span style="font-family: courier">Probability&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp=&nbsp0.5&nbsp=&nbsp1/2</span><br>
+
+<P>
+
+The probability is exactly equal to one half.
 
 <H3>Functions</H3>
 
@@ -295,9 +305,10 @@ two uses of 3d6 because it always knows which type of term is expected.
 
 <P>
 
-Here we assume that we are interested in the average value of that product, and
-we use the option <span style="font-family: courier">-statistics</span> as well
-as <span style="font-family: courier">-exact</span> to produce the output:
+Here we assume that we are interested in the average (mean) value of that
+product, and we use the option
+<span style="font-family: courier">-statistics</span> as well as
+<span style="font-family: courier">-exact</span> to produce the output:
 
 <P>
 
@@ -309,13 +320,14 @@ as <span style="font-family: courier">-exact</span> to produce the output:
 
 <P>
 
-Randomness can also be introduced by functions. For example, the function
+Functions can also introduce randomness. For example, the function
 <span style="font-family: courier">shuffle</span> creates a random reordering of
 a list, thus <span style="font-family: courier">shuffle{2,3,5,7}</span> has 24
 possible values. This term uses that a single braced list argument used as
 <span style="font-family: courier">({</span>...<span style="font-family: courier">})</span>
 can be replaced by <span style="font-family: courier">{</span>...
-<span style="font-family: courier">}</span> for any valid ...
+<span style="font-family: courier">}</span> for any valid comma separated
+sequence of integer terms ... as shown in the following subsection.
 
 <H3>Lists</H3>
 
@@ -325,9 +337,10 @@ Lists are of integers. All lists have a fixed length; for example, the list
 <P>
 
 Three other examples of lists with length 3 are
-<span style="font-family: courier">{d6,2d6+1,3d6+3}</span>, which has 216
-possible values, <span style="font-family: courier">4[3]</span>, which is
-equivalent to <span style="font-family: courier">{4,4,4}</span>, and
+<span style="font-family: courier">{d6,2d6+1,3d6+3}</span>, which has
+6&times11&times16&nbsp=&nbsp1056 possible values, not all equally likely,
+<span style="font-family: courier">4[3]</span>, which is equivalent to
+<span style="font-family: courier">{4,4,4}</span>, and
 <span style="font-family: courier">sequence3</span>, which is equivalent to
 <span style="font-family: courier">{0,1,2}</span>.
 
@@ -371,12 +384,14 @@ term. (Like other list operators, * works element by element, and
 <P>
 
 There are also some derived variables. For example,
-<span style="font-family: courier">e01</span> is element
+<span style="font-family: courier">e01</span> is element number
 <span style="font-family: courier">r1</span> of the list
 <span style="font-family: courier">v0</span>. It can be used to extract
 information from <span style="font-family: courier">v0</span>, or to set
 individual elements of <span style="font-family: courier">v0</span> as
-<span style="font-family: courier">r1</span> is varied.
+<span style="font-family: courier">r1</span> is varied. For example,
+<span style="font-family: courier">r1:=0;e01:=1</span> sets the first element
+(element number 0) of <span style="font-family: courier">v0</span> to 1.
 
 <P>
 
@@ -432,10 +447,14 @@ its second operand that many times, summing them. For example,
 <span style="font-family: courier">3@d6</span> is the same as
 <span style="font-family: courier">3d6</span>. However, for
 <span style="font-family: courier">d6@d6</span>, the number of dice rolled is
-variable. That means that term cannot be used in exact mode. (However, that case
-can be analysed exactly using the program because the randomness is bounded. The
-best way to do that uses the <i>randomness pool</i>, but that is beyond the
-scope of this introduction to the program.)
+variable. That means that term cannot be used in exact mode, for how to use it
+see the section <a href="#approximate">Approximate Mode</a> below.
+
+<P>
+
+(That case can be analysed exactly using the program because the randomness is
+bounded. The best way to do that uses the <i>randomness pool</i>, but that is
+beyond the scope of this introduction to the program.)
 
 <P>
 
@@ -462,16 +481,14 @@ The second example loop is through the list
 <span style="font-family: courier">v0</span>, with length
 <span style="font-family: courier">s0</span>. We assume there is also a constant
 list <span style="font-family: courier">u0</span> with at least the same length.
-We replace each element of <span style="font-family: courier">v0</span> by its
-square or cube if the corresponding element of
-<span style="font-family: courier">u0</span> is true or false. As
-<span style="font-family: courier">s0</span> and
-<span style="font-family: courier">u0</span> are not initialised here, this is
-only a term, not a complete expression:
-<span style="font-family: courier">rloop1(s0,e01*=(i01?e01:e01*e01))</span>,
+Each element of <span style="font-family: courier">v0</span> is multiplied by
+the sum of its element number <span style="font-family: courier">r1</span> and
+the corresponding element of <span style="font-family: courier">u0</span> using
+the expression <span style="font-family: courier">rloop1(s0,e01*=r1+i01)</span>,
 which loops <span style="font-family: courier">r1</span> from 0, inclusive, to
 <span style="font-family: courier">s0</span>, exclusive. The term's value is
-also the final value of the second argument, but that is not very useful here.
+also the final value of the second argument, the new last element value, but
+that is not very useful here.
 
 <H3>Faster Exact Results</H3>
 
@@ -535,6 +552,8 @@ produce different results from each run, also select the option
 one or the other of the options
 <span style="font-family: courier">-exact</span> or
 <span style="font-family: courier">-new</span> (you cannot select both).
+However here, so that you can repeat these runs and get the same results, the
+option <span style="font-family: courier">-new</span> is not used.
 
 <P>
 
@@ -543,8 +562,7 @@ of evaluations is large, accurate enough for most practical purposes. As an
 example - which does not actually need approximate mode, but is convenient here
 - ten million evaluations of the expression
 <span style="font-family: courier">3d6</span>, with the option
-<span style="font-family: courier">-percent</span>, but without the option
-<span style="font-family: courier">-new</span>, produces
+<span style="font-family: courier">-percent</span>, produces
 <span style="font-family: courier">-histogram</span> output whose first line is:
 
 <P>
@@ -557,6 +575,31 @@ The values in <span style="font-family: courier">[]</span> are a 95% confidence
 interval for the probability; the true result is usually in that interval. We
 can use it to say that the probability is about 0.46% - but based on those
 results it could be about 0.47%, or (rarely) some other value.
+
+<P>
+
+The expression <span style="font-family: courier">d6@d6</span>
+that, as previously noted, cannot be used is exact mode, has output from the
+option <span style="font-family: courier">+statistics</span> for ten million
+results of:
+
+<P>
+
+<span style="font-family: courier">Number&nbspof&nbspresults&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp=&nbsp10000000</span><br>
+<span style="font-family: courier">Mean&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp=&nbsp12.2484</span><br>
+<span style="font-family: courier">Standard&nbspdeviation&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp=&nbsp6.77609</span><br>
+<span style="font-family: courier">Standard&nbspdeviation&nbspof&nbspmean&nbsp=&nbsp0.00214279</span><br>
+<span style="font-family: courier">95%&nbspconfidence&nbspinterval&nbsp&nbsp&nbsp&nbsp=&nbsp[12.2442,&nbsp12.2526]</span><br>
+<span style="font-family: courier">Minimum&nbspresult&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp=&nbsp1</span><br>
+<span style="font-family: courier">Maximum&nbspresult&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp=&nbsp36</span><br>
+<span style="font-family: courier">Different&nbspresults&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp=&nbsp36</span><br>
+<span style="font-family: courier">Median&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp=&nbsp12</span><br>
+<span style="font-family: courier">Mode&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp=&nbsp6</span><br>
+
+<P>
+
+The mean result is about 12.25, with median and mode results (which can also be
+produced in exact mode) of 12 and 6, respectively.
 
 <P>
 
@@ -597,11 +640,11 @@ sufficient to know about most of the many available functions.
 <P>
 
 The most useful functions are described in the three tutorial documents,
-especially the first, but distributed through the text. For reference material
-relating not just to functions, but also to operators, options, and entities
-such as constants and variables, you can use the full documentation. Owing to
-its size this is not linked here, but is available from the author. Start with
-the early section whose title refers to references.
+especially the first, but with details distributed throughout the text. For
+reference material relating not just to functions, but also to operators,
+options, and entities such as constants and variables, you can use the full
+documentation. Owing to its size this is not linked here, but is available from
+the author. Start with the early section whose title refers to references.
 
 <P>
 
